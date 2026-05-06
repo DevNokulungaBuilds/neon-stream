@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Stream: Pro Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #00020a; font-family: 'Orbitron', sans-serif; }
+        #game-container { position: relative; width: 100vw; height: 100vh; }
+        #glCanvas { width: 100%; height: 100%; display: block; filter: saturate(1.5) brightness(1.2) contrast(1.1) blur(0.2px); }
+        
+        #ui-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+        #score-board { padding: 30px; color: #00ffff; font-size: 24px; text-shadow: 0 0 10px #00ffff; letter-spacing: 4px; }
+        
+        /* The Menu Overlays */
+        #overlay { 
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+            text-align: center; pointer-events: auto; display: flex; flex-direction: column; align-items: center; 
+        }
+        #menu-title { color: #00ffff; font-size: 50px; text-shadow: 0 0 20px #00ffff; margin-bottom: 20px; }
+        .main-btn { 
+            padding: 15px 40px; background: rgba(0, 255, 255, 0.1); border: 2px solid #00ffff; 
+            color: #00ffff; font-family: 'Orbitron'; font-size: 20px; cursor: pointer; 
+            box-shadow: 0 0 15px #00ffff; transition: 0.2s; 
+        }
+        .main-btn:hover { background: #00ffff; color: #000; }
+
+        .controls { position: absolute; bottom: 40px; width: 100%; display: flex; justify-content: space-around; pointer-events: auto; }
+        .game-btn { 
+            width: 80px; height: 80px; background: rgba(0, 255, 255, 0.05); border: 2px solid #00ffff; 
+            border-radius: 50%; color: #00ffff; font-size: 30px; cursor: pointer; backdrop-filter: blur(5px); 
+            box-shadow: 0 0 15px #00ffff; user-select: none;
+        }
+    </style>
+</head>
+<body>  
+    <div id="game-container">
+        <canvas id="glCanvas"></canvas>
+        <div id="ui-layer">
+            <div id="score-board">DATA_STREAM: <span id="score-val">0</span></div>
+            
+            <div id="overlay">
+                <h1 id="menu-title">NEON_STREAM</h1>
+                <button id="start-btn" class="main-btn">INITIALIZE</button>
+            </div>
+
+            <div class="controls">
+                <button id="btn-left" class="game-btn">◀</button>
+                <button id="btn-right" class="game-btn">▶</button>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
